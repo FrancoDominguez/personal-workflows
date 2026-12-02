@@ -43,6 +43,7 @@ resource "google_project_service" "apis" {
     "firestore.googleapis.com",
     "billingbudgets.googleapis.com",
     "cloudscheduler.googleapis.com",
+    "calendar-json.googleapis.com",
   ])
   project            = var.project_id
   service            = each.value
