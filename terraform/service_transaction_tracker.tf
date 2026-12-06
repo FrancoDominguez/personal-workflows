@@ -22,6 +22,11 @@ resource "google_cloud_run_v2_service" "transaction_tracker" {
   ingress  = "INGRESS_TRAFFIC_ALL"
   template {
     service_account = google_service_account.transaction_tracker_runtime.email
+    # Set explicitly: both are Optional+Computed, so deleting them keeps the old state value.
+    max_instance_request_concurrency = 80 # Cloud Run default
+    scaling {
+      max_instance_count = 100 # Cloud Run default
+    }
     containers {
       image = "us-docker.pkg.dev/cloudrun/container/hello"
       env {
